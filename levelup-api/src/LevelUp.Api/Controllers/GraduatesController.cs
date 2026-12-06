@@ -9,5 +9,7 @@ public class GraduatesController(IGraduateService graduateService) : ControllerB
 {
     private readonly IGraduateService _graduateService = graduateService;
 
+    
+
     // TODO add the graduate functionalities
 }
