@@ -14,12 +14,15 @@ public class GraduateService : IGraduateService
 
     public List<Graduate> GetAllGraduates()
     {
-        return _graduates.GetAll();
+        return _graduates.GetAll()
+            .Where(graduate => !graduate.IsDeleted)
+            .ToList();
     }
 
     public Graduate? GetGraduateById(Guid id)
     {
-        return _graduates.GetById(id);
+        var graduate = _graduates.GetById(id);
+        return graduate is { IsDeleted: false } ? graduate : null;
     }
 
     public Graduate AddGraduate(Graduate graduate)
@@ -41,7 +44,7 @@ public class GraduateService : IGraduateService
     public bool UpdateGraduate(Graduate graduate)
     {
         var existingGraduate = _graduates.GetById(graduate.GraduateId);
-        if (existingGraduate == null)
+        if (existingGraduate == null || existingGraduate.IsDeleted)
         {
             return false;
         }
@@ -59,7 +62,7 @@ public class GraduateService : IGraduateService
     public bool DeleteGraduate(Guid id)
     {
         var existingGraduate = _graduates.GetById(id);
-        if (existingGraduate == null)
+        if (existingGraduate == null || existingGraduate.IsDeleted)
         {
             return false;
         }

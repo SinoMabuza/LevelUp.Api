@@ -1,5 +1,6 @@
 ﻿using LevelUp.Application.Graduates;
 using Microsoft.AspNetCore.Mvc;
+using LevelUp.Domain.Entities;
 
 namespace LevelUp.Api.Controllers;
 
@@ -9,7 +10,65 @@ public class GraduatesController(IGraduateService graduateService) : ControllerB
 {
     private readonly IGraduateService _graduateService = graduateService;
 
-    
+    // GET: api/Graduates
+    [HttpGet]
+    public ActionResult<List<Graduate>> GetAllGraduates()
+    {
+        var graduates = _graduateService.GetAllGraduates();
+        return Ok(graduates);
+    }
 
-    // TODO add the graduate functionalities
+    // GET: api/Graduates/{id}
+    [HttpGet("{id}")]
+    public ActionResult<Graduate> GetGraduateById(Guid id)
+    {
+        var graduate = _graduateService.GetGraduateById(id);
+        if (graduate == null)
+        {
+            return NotFound();
+        }
+        return Ok(graduate);
+    }
+
+    // POST: api/Graduates
+    [HttpPost]
+    public ActionResult<Graduate> AddGraduate(Graduate graduate)
+    {
+        var createdGraduate = _graduateService.AddGraduate(graduate);
+        return CreatedAtAction(
+            nameof(GetGraduateById),
+            new { id = createdGraduate.GraduateId },
+            createdGraduate);
+    }
+
+    // PUT: api/Graduates/{id}
+    [HttpPut("{id}")]
+    public IActionResult UpdateGraduate(Guid id, Graduate graduate)
+    {
+        if (id != graduate.GraduateId)
+        {
+            return BadRequest();
+        }
+
+        var updated = _graduateService.UpdateGraduate(graduate);
+        if (!updated)
+        {
+            return NotFound();
+        }
+
+        return NoContent();
+    }
+
+    // DELETE: api/Graduates/{id}
+    [HttpDelete("{id}")]
+    public IActionResult DeleteGraduate(Guid id)
+    {
+        var deleted = _graduateService.DeleteGraduate(id);
+        if (!deleted)
+        {
+            return NotFound();
+        }
+
+        return NoContent();
+    }
 }
