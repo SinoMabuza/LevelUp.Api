@@ -9,5 +9,13 @@ namespace LevelUp.Application.Common.Interfaces;
 /// </summary>
 public interface IRepository<T> where T : class, IEntity
 {
-    // TODO: Define the data access operations your services need.
+    List<T> GetAll();
+
+    T? GetById(Guid id);
+
+    T Add(T entity);
+
+    bool Update(T entity);
+
+    bool Delete(Guid id);
 }

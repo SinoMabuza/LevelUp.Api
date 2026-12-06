@@ -1,3 +1,4 @@
+using LevelUp.Domain.Entities;
 namespace LevelUp.Application.Graduates;
 
 /// <summary>
@@ -5,5 +6,13 @@ namespace LevelUp.Application.Graduates;
 /// </summary>
 public interface IGraduateService
 {
-    // TODO: Define the operations the API needs (create, update, delete, view all, view one).
+    List<Graduate> GetAllGraduates();
+
+    Graduate? GetGraduateById(Guid id);
+
+    Graduate AddGraduate(Graduate graduate);
+
+    bool UpdateGraduate(Graduate graduate);
+
+    bool DeleteGraduate(Guid id);
 }
