@@ -1,6 +1,20 @@
 @LevelUp_Api_HostAddress = http://localhost:5045
+@graduateId = 00000000-0000-0000-0000-000000000001
 
 GET {{LevelUp_Api_HostAddress}}/api/graduates
 Accept: application/json
 
 ###
+
+PUT {{LevelUp_Api_HostAddress}}/api/graduates/{{graduateId}}
+Content-Type: application/json
+
+{
+  "graduate": {
+    "firstName": "Alex",
+    "lastName": "Morgan",
+    "emailAddress": "alex.morgan@example.com",
+    "phoneNumber": "+1 555-0100",
+    "dateOfBirth": "2002-03-08"
+  }
+}

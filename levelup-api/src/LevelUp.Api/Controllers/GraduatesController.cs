@@ -1,4 +1,5 @@
 ﻿using LevelUp.Application.Graduates;
+using LevelUp.Api.Contracts.Graduates;
 using Microsoft.AspNetCore.Mvc;
 using LevelUp.Domain.Entities;
 
@@ -43,12 +44,17 @@ public class GraduatesController(IGraduateService graduateService) : ControllerB
 
     // PUT: api/Graduates/{id}
     [HttpPut("{id}")]
-    public IActionResult UpdateGraduate(Guid id, Graduate graduate)
+    public IActionResult UpdateGraduate(Guid id, [FromBody] UpdateGraduateRequest request)
     {
-        if (id != graduate.GraduateId)
+        var graduate = new Graduate
         {
-            return BadRequest();
-        }
+            GraduateId = id,
+            FirstName = request.Graduate.FirstName,
+            LastName = request.Graduate.LastName,
+            EmailAddress = request.Graduate.EmailAddress,
+            PhoneNumber = request.Graduate.PhoneNumber,
+            DateOfBirth = request.Graduate.DateOfBirth
+        };
 
         var updated = _graduateService.UpdateGraduate(graduate);
         if (!updated)
