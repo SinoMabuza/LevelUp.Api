@@ -1,4 +1,4 @@
-// import { apiClient } from "./apiClient.js";
+import { apiClient } from "./apiClient.js";
 
 /**
  * Calls to the /api/graduates endpoints.
@@ -7,5 +7,8 @@
  *   getAll: () => apiClient.get("/graduates"),
  */
 export const graduateService = {
-  // TODO: Add a function for each graduate endpoint (view all, view one, create, update, delete).
+  getAll: () => apiClient.get("/graduates"),
+  getOne: (graduateId) => apiClient.get(`/graduates/${graduateId}`),
+  create: (graduate) => apiClient.post("/graduates", graduate),
+  delete: (graduateId) => apiClient.delete(`/graduates/${graduateId}`),
 };
